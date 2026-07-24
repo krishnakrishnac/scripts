@@ -83,17 +83,3 @@ cp -i /etc/kubernetes/admin.conf "${KUBE_HOME}/.kube/config"
 
 chown "$(id -u "${KUBE_USER}")":"$(id -g "${KUBE_USER}")" "${KUBE_HOME}/.kube/config"
 
-# Install Calico CNI
-echo "Installing Calico network plugin..."
-
-kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.30.3/manifests/calico.yaml
-
-echo "Waiting for Kubernetes system pods to start..."
-
-sleep 30
-
-# Verify cluster status
-kubectl get nodes
-kubectl get pods -n kube-system
-
-echo "Kubernetes cluster setup completed successfully."
